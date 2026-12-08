@@ -24,19 +24,18 @@ button:focus-visible, summary:focus-visible {
 .shell { width: min(1110px, calc(100% - 72px)); margin-inline: auto; padding-block: 58px 24px; }
 .hero { margin-bottom: 35px; }
 .subject { margin: 0 0 11px; font-size: .875rem; font-weight: 750; color: var(--primary-dark); }
-.hero h1 { margin: 0; font-size: clamp(2.4rem, 6.4vw, 4.45rem); line-height: 1.05; letter-spacing: -.052em; }
-.intro { margin: 12px 0 0; font-size: clamp(1rem, 2.2vw, 1.18rem); color: var(--muted); }
+.hero h1 { margin: 0; font-size: clamp(1.65rem, 4.1vw, 3rem); line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
 .workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(315px, 350px); gap: 24px; align-items: start; }
 .practice { min-width: 0; }
-.mode-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; padding: 5px; margin-bottom: 14px; border-radius: 15px; background: #eae6f3; }
+.mode-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; margin-bottom: 14px; border-radius: 13px; background: #eae6f3; }
 .mode-switch button {
-  min-height: 47px;
-  padding: 8px 12px;
+  min-height: 38px;
+  padding: 5px 8px;
   border: 1px solid transparent;
   border-radius: 11px;
   background: transparent;
   color: var(--muted);
-  font-size: 1rem;
+  font-size: .9rem;
   font-weight: 650;
   line-height: 1.2;
 }
@@ -222,6 +221,7 @@ dialog .transfer-actions { justify-content: flex-end; }
 }
 
 @media (max-width: 420px) {
+  .mode-switch button { min-height: 40px; padding-inline: 5px; font-size: .875rem; }
   #question.answered .card-body { min-height: 218px; padding-block: 20px; }
   .feedback { flex-direction: column; align-items: stretch; gap: 12px; }
   .feedback.with-illustration {
