@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4fa">
+  <meta name="description" content="Тренировка чередующихся и созвучных корней. Выбери букву и собери серию из пяти верных ответов.">
+  <title>Гласные в корне — тренажёр</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="bank.js" defer></script>
+  <script src="illustrations.js" defer></script>
+  <script src="trainer.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <p class="subject">Русский язык</p>
+      <h1>Гласные в корне</h1>
+      <p class="intro">Чередующиеся и созвучные корни</p>
+    </header>
+
+    <main class="workspace">
+      <section class="practice" aria-label="Тренировка">
+        <div class="mode-switch" role="group" aria-label="Режим тренировки">
+          <button type="button" data-mode="all" aria-pressed="true">Все задания</button>
+          <button type="button" data-mode="unlearned" aria-pressed="false">Только неизученные</button>
+        </div>
+        <div class="card">
+          <div id="question">
+            <div class="card-body">
+              <p class="instruction">Какую букву нужно вставить?</p>
+              <h2 id="phrase" class="phrase" tabindex="-1"></h2>
+              <div id="options" class="options" role="group" aria-label="Варианты ответа">
+                <button class="letter" type="button">
+                  <span class="letter-label"></span><kbd aria-hidden="true">1</kbd>
+                </button>
+                <button class="letter" type="button">
+                  <span class="letter-label"></span><kbd aria-hidden="true">2</kbd>
+                </button>
+              </div>
+            </div>
+            <div id="feedback" class="feedback" aria-live="polite" aria-atomic="true" hidden>
+              <div class="feedback-copy">
+                <p id="result-title" class="result-title"></p>
+                <p id="explanation" class="explanation"></p>
+                <p id="result-group" class="result-group"></p>
+              </div>
+              <div id="illustration" class="illustration" hidden></div>
+              <button id="next" type="button" class="primary-action" aria-describedby="result-title explanation result-group">Дальше</button>
+            </div>
+          </div>
+          <div id="completed" class="completed" hidden>
+            <h2 tabindex="-1" id="completed-title">Все корни изучены</h2>
+            <p>По каждой группе набрано пять верных ответов подряд.</p>
+            <button id="repeat" type="button" class="primary-action">Повторить все задания</button>
+          </div>
+          <div class="card-footer">
+            <span id="mode-count"></span>
+          </div>
+        </div>
+        <noscript><p>Чтобы выбрать букву и сохранить результаты, включи JavaScript в браузере.</p></noscript>
+      </section>
+
+      <aside class="progress" aria-labelledby="progress-title">
+        <div class="progress-banner">
+          <h2 id="progress-title">Твой прогресс</h2>
+          <p class="progress-summary" id="summary"></p>
+          <progress id="overall-progress" value="0" max="1" aria-label="Изучено групп"></progress>
+          <p class="progress-rule">Пять верных ответов подряд по группе. Ошибка сбрасывает её серию.</p>
+        </div>
+        <div class="progress-details" id="progress-details">
+          <details open>
+            <summary>Чередование <span id="regular-count"></span></summary>
+            <ul class="group-list" id="regular-list" aria-label="Чередующиеся корни"></ul>
+          </details>
+          <details>
+            <summary>Созвучные корни <span id="similar-count"></span></summary>
+            <ul class="group-list" id="similar-list" aria-label="Созвучные корни"></ul>
+          </details>
+        </div>
+      </aside>
+    </main>
+    <footer class="page-footer">
+      <div>
+        <h2>Перенос прогресса</h2>
+        <p id="storage-status">Прогресс сохраняется в этом браузере.</p>
+        <p>Скачай файл и загрузи его в тренажёр на другом устройстве.</p>
+        <p id="transfer-status" role="status" hidden></p>
+      </div>
+      <div class="transfer-actions">
+        <button id="export-progress" class="secondary-action" type="button">Скачать прогресс</button>
+        <button id="import-progress" class="secondary-action" type="button">Загрузить прогресс</button>
+        <input id="progress-file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </footer>
+  </div>
+  <dialog id="import-confirmation" aria-labelledby="import-title" aria-describedby="import-description">
+    <form method="dialog">
+      <h2 id="import-title">Заменить текущий прогресс?</h2>
+      <p id="import-description">Серии ответов на этом устройстве будут заменены результатами из файла.</p>
+      <div class="transfer-actions">
+        <button class="secondary-action" value="cancel" autofocus>Отмена</button>
+        <button class="primary-action" value="replace">Заменить</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
